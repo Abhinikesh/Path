@@ -23,6 +23,8 @@ class AuthenticatedUser:
     user_id: UUID
     email: str | None
     role: str
+    display_name: str | None = None
+    avatar_url: str | None = None
 
 
 def _get_jwks_client(jwks_url: str) -> PyJWKClient:
@@ -46,14 +48,21 @@ def decode_supabase_jwt(token: str, settings: Settings) -> AuthenticatedUser:
             detail="Server authentication verification is not configured.",
         )
 
+    issuer = settings.resolved_jwt_issuer
+    decode_kwargs: dict[str, Any] = {
+        "audience": settings.supabase_jwt_audience,
+        "options": {"require": ["sub", "exp"]},
+    }
+    if issuer is not None:
+        decode_kwargs["issuer"] = issuer
+
     try:
         if settings.supabase_jwt_secret is not None:
             payload: dict[str, Any] = jwt.decode(
                 token,
                 settings.supabase_jwt_secret.get_secret_value(),
                 algorithms=["HS256"],
-                audience=settings.supabase_jwt_audience,
-                options={"require": ["sub", "exp"]},
+                **decode_kwargs,
             )
         elif settings.supabase_jwks_url:
             signing_key = _get_jwks_client(settings.supabase_jwks_url).get_signing_key_from_jwt(
@@ -63,8 +72,7 @@ def decode_supabase_jwt(token: str, settings: Settings) -> AuthenticatedUser:
                 token,
                 signing_key.key,
                 algorithms=["RS256", "ES256"],
-                audience=settings.supabase_jwt_audience,
-                options={"require": ["sub", "exp"]},
+                **decode_kwargs,
             )
         else:
             raise AppError(
@@ -110,10 +118,21 @@ def decode_supabase_jwt(token: str, settings: Settings) -> AuthenticatedUser:
 
     email = payload.get("email")
     role = payload.get("role")
+    user_metadata = payload.get("user_metadata")
+    display_name: str | None = None
+    avatar_url: str | None = None
+    if isinstance(user_metadata, dict):
+        raw_name = user_metadata.get("full_name") or user_metadata.get("name")
+        raw_avatar = user_metadata.get("avatar_url") or user_metadata.get("picture")
+        display_name = raw_name if isinstance(raw_name, str) and raw_name.strip() else None
+        avatar_url = raw_avatar if isinstance(raw_avatar, str) and raw_avatar.strip() else None
+
     return AuthenticatedUser(
         user_id=user_id,
         email=email if isinstance(email, str) else None,
         role=role if isinstance(role, str) else "authenticated",
+        display_name=display_name,
+        avatar_url=avatar_url,
     )
 
 

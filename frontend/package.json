@@ -19,6 +19,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@dagrejs/dagre": "^3.1.5",
     "@fontsource-variable/inter": "^6.0.2",
     "@fontsource-variable/jetbrains-mono": "^6.0.2",
     "@radix-ui/react-checkbox": "^1.4.8",
@@ -31,11 +32,14 @@
     "@radix-ui/react-slot": "^1.5.6",
     "@radix-ui/react-tabs": "^1.2.8",
     "@radix-ui/react-tooltip": "^1.5.3",
+    "@supabase/supabase-js": "^2.121.0",
+    "@xyflow/react": "^13.1.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.97.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
@@ -43,6 +47,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
+    "@types/dagre": "^0.7.54",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",

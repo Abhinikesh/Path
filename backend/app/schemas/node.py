@@ -79,6 +79,22 @@ class RoadmapNode(ApiModel):
     updated_at: datetime
 
 
+class RoadmapNodeCreate(ApiModel):
+    phase_id: UUID | None = None
+    parent_node_id: UUID | None = None
+    node_type: NodeType = NodeType.TASK
+    title: str = Field(min_length=1, max_length=240)
+    description: str | None = Field(default=None, max_length=4000)
+    completion_criteria: str | None = Field(default=None, max_length=1500)
+    difficulty: Difficulty | None = None
+    estimated_minutes: int | None = Field(default=None, ge=1, le=100_000)
+    recurrence_rule: str | None = Field(default=None, max_length=256)
+    day_offset: int | None = Field(default=None, ge=0)
+    time_of_day: str | None = Field(default=None, pattern=r"^([01]\d|2[0-3]):[0-5]\d$")
+    notes: str | None = Field(default=None, max_length=10_000)
+    sort_order: int = 0
+
+
 class RoadmapNodeUpdate(ApiModel):
     phase_id: UUID | None = None
     parent_node_id: UUID | None = None

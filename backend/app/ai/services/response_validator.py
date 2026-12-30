@@ -53,10 +53,16 @@ def validate_roadmap_response(raw_text: str, *, provider: str) -> RoadmapDraftOu
     try:
         draft = RoadmapDraftOutput.model_validate(parsed)
     except ValidationError as exc:
-        first = exc.errors()[0] if exc.errors() else {}
-        loc = ".".join(str(part) for part in first.get("loc", ()))
-        msg = str(first.get("msg", "schema validation failed"))
-        detail = f"Invalid roadmap schema at '{loc}': {msg}" if loc else f"Invalid schema: {msg}"
+        errors = exc.errors()
+        if errors:
+            first = errors[0]
+            loc = ".".join(str(part) for part in first["loc"])
+            msg = str(first["msg"])
+            detail = (
+                f"Invalid roadmap schema at '{loc}': {msg}" if loc else f"Invalid schema: {msg}"
+            )
+        else:
+            detail = "Invalid roadmap schema."
         raise InvalidStructuredOutputError(detail, provider=provider) from exc
 
     _validate_internal_integrity(draft, provider=provider)

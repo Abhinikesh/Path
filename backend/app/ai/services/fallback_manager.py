@@ -18,7 +18,6 @@ from app.ai.providers.base import (
 logger = logging.getLogger(__name__)
 
 SleepFn = Callable[[float], Awaitable[None]]
-ValidatorFn[T] = Callable[[ProviderResponse], T]
 
 
 @dataclass(frozen=True, slots=True)

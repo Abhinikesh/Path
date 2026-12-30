@@ -20,7 +20,10 @@ def test_health_endpoint_returns_capabilities() -> None:
     assert body["capabilities"] == {
         "auth_configured": False,
         "database_configured": False,
+        "sql_database_configured": False,
         "ai_configured": False,
+        "ai_primary_configured": False,
+        "ai_fallback_configured": False,
     }
     assert response.headers["X-Content-Type-Options"] == "nosniff"
     assert response.headers["X-Frame-Options"] == "DENY"

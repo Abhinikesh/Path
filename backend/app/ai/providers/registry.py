@@ -33,8 +33,9 @@ class ProviderRegistry:
         normalized = name.strip().lower()
         factory = self._factories.get(normalized)
         if factory is None:
+            registered = ", ".join(self.list_registered())
             raise ProviderConfigurationError(
-                f"Unknown AI provider '{normalized}'. Registered: {', '.join(self.list_registered())}.",
+                f"Unknown AI provider '{normalized}'. Registered: {registered}.",
                 provider=normalized or "unknown",
             )
         return factory(settings)

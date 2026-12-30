@@ -39,8 +39,8 @@ Every generated roadmap starts as an **editable draft** with source-coverage war
 React + TypeScript + Vite (Vercel)
         │  HTTPS (Bearer JWT, REST JSON + SSE)
         ▼
-FastAPI + Pydantic + LangGraph (Render) ──► OpenAI API (Structured Outputs)
-        │  PyMuPDF / python-docx / Tesseract OCR
+FastAPI + Pydantic + Multi-Provider AI (Render) ──► Google Gemini (primary) / Groq (fallback)
+        │  PyMuPDF / python-docx / Tesseract OCR       (shared schema + DAG validation)
         ▼
 Supabase (PostgreSQL + RLS, Auth, Private Storage)
 ```
@@ -59,7 +59,7 @@ Key architectural decisions:
 | :--- | :--- |
 | **Frontend** | React, TypeScript (strict), Vite, Tailwind CSS, shadcn/ui, Lucide React, React Router, `@xyflow/react`, `@dagrejs/dagre`, TanStack Query, Zod |
 | **Backend** | Python 3.12, FastAPI, Pydantic v2 |
-| **AI Workflow** | OpenAI API, LangGraph, structured outputs & schema validation |
+| **AI Workflow** | Multi-provider abstraction: **Google Gemini** (primary) + **Groq** (fallback), shared structured-output schema & deterministic DAG validation |
 | **Data & Auth** | Supabase (PostgreSQL, Auth with Google OAuth, Storage) |
 | **Document Ingestion** | PyMuPDF, `python-docx`, Tesseract OCR + Poppler (`pdftoppm`) |
 | **Deployment** | Vercel (frontend), Render (backend Docker service), Supabase (managed) |
@@ -90,7 +90,7 @@ Verified local tooling requirements:
 
 Environment variables (never commit real secrets):
 - **Frontend (`frontend/.env`):** `VITE_APP_NAME`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_API_BASE_URL`
-- **Backend (`backend/.env`):** `APP_NAME`, `ENVIRONMENT`, `CORS_ORIGINS`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET` (or JWKS URL), `OPENAI_API_KEY`, `OPENAI_MODEL_PRIMARY`, `OPENAI_MODEL_FAST`
+- **Backend (`backend/.env`):** `APP_NAME`, `ENVIRONMENT`, `CORS_ORIGINS`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_JWT_SECRET` (or `SUPABASE_JWKS_URL`), `SUPABASE_JWT_ISSUER`, `DATABASE_URL`, `AI_PRIMARY_PROVIDER` (`gemini`), `AI_FALLBACK_PROVIDER` (`groq`), `GEMINI_API_KEY`, `GEMINI_MODEL`, `GROQ_API_KEY`, `GROQ_MODEL`, `AI_REQUEST_TIMEOUT_SECONDS`, `AI_MAX_RETRIES_PER_PROVIDER`, `AI_RETRY_BASE_DELAY_SECONDS`, `AI_RETRY_MAX_DELAY_SECONDS`
 
 ---
 
@@ -122,6 +122,17 @@ Environment variables (never commit real secrets):
 
 - **[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)** — Color tokens (WCAG 2.1 AA verified), typography, spacing, and reusable UI primitives.
 - **[docs/development.md](docs/development.md)** — Local setup, lint/test/build commands, and security checklist.
+- **[docs/supabase-setup.md](docs/supabase-setup.md)** — Step-by-step Supabase project, migrations, and Google OAuth configuration.
+- **[docs/authentication.md](docs/authentication.md)** — Frontend PKCE flow, route guards, and backend JWT verification.
+- **[docs/database.md](docs/database.md)** — Async SQLAlchemy 2.x layer, connection pooling, ordered migrations, and RLS.
+- **[docs/ai-generation-pipeline.md](docs/ai-generation-pipeline.md)** — 7-stage draft generation pipeline & SSE streaming.
+- **[docs/document-ingestion.md](docs/document-ingestion.md)** — PDF/DOCX/TXT/OCR extraction & upload hardening.
+- **[docs/planning-engine.md](docs/planning-engine.md)** — Universal categories, planning modes & completeness validation.
+- **[docs/ai-provider-configuration.md](docs/ai-provider-configuration.md)** — Gemini (primary) & Groq (fallback) setup and retry rules.
+- **[docs/roadmap-sharing.md](docs/roadmap-sharing.md)** — Hashed share links, rate limiting & sanitized public viewer.
+- **[docs/roadmap-exports.md](docs/roadmap-exports.md)** — PDF, JSON, CSV (formula-safe), and Markdown exports.
+- **[docs/roadmap-reassessment.md](docs/roadmap-reassessment.md)** — Change-aware AI reassessment & user-work preservation.
+- **[docs/version-history.md](docs/version-history.md)** — Non-destructive revision snapshots & restore.
 - **[docs/api.md](docs/api.md)** — Versioned `/api/v1` API contract and future Android integration notes.
 - **[docs/architecture/decisions/](docs/architecture/decisions/)** — Architecture Decision Records (ADRs).
 - **[contracts/](contracts/)** — Exported `openapi.json` (OpenAPI 3.1) and `roadmap_schema.v1.json`.
@@ -130,6 +141,6 @@ Environment variables (never commit real secrets):
 
 ## Project Status
 
-**Milestone M1 — Foundation & Contracts (Complete).**  
-Ready for review before proceeding to **M2 — Landing & Authentication UI**.
+**Milestone M6 — Sharing, Export & AI Reassessment (Complete).**  
+Ready for review before proceeding to **M7 — Hardening & Production Launch**.
 # Path

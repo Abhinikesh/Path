@@ -62,6 +62,24 @@ export async function apiFetch<T>(path: string, options: RequestOptions = {}): P
   return (await response.json()) as T;
 }
 
+export interface ProfileResponse {
+  id: string;
+  email: string | null;
+  display_name: string | null;
+  avatar_url: string | null;
+  timezone: string;
+  preferences: Record<string, unknown>;
+  created_at: string;
+  updated_at: string;
+}
+
 export function fetchHealth(signal?: AbortSignal): Promise<HealthResponse> {
   return apiFetch<HealthResponse>('/health', { signal });
+}
+
+export function fetchMyProfile(
+  accessToken: string,
+  signal?: AbortSignal,
+): Promise<ProfileResponse> {
+  return apiFetch<ProfileResponse>('/profile/me', { accessToken, signal });
 }

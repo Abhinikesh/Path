@@ -143,7 +143,7 @@ class ProviderAttemptRecord:
     status_code: int | None = None
 
 
-@dataclass(slots=True)
+@dataclass
 class AllProvidersFailedError(Exception):
     """Raised when every eligible AI provider fails with recoverable errors."""
 
@@ -152,7 +152,9 @@ class AllProvidersFailedError(Exception):
     original_input_preserved: bool = True
 
     def __post_init__(self) -> None:
-        super().__init__(sanitize_error_message(self.message))
+        clean = sanitize_error_message(self.message)
+        self.message = clean
+        super().__init__(clean)
 
 
 class AIProvider(Protocol):

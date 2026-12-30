@@ -6,15 +6,81 @@ from uuid import UUID
 
 from pydantic import Field
 
-from app.schemas.common import ApiModel, GenerationRunStatus, PlanningMode, RoadmapCategory
+from app.ai.schemas.roadmap_output import RoadmapDraftOutput
+from app.schemas.common import (
+    ApiModel,
+    GenerationRunStatus,
+    PlanningMode,
+    RoadmapCategory,
+    SourceType,
+)
+from app.schemas.source import SourceSegment
 
 
 class GenerateRoadmapRequest(ApiModel):
     raw_text: str | None = Field(default=None, max_length=200_000)
-    source_id: UUID | None = None
+    source_filename: str | None = Field(default=None, max_length=240)
+    source_type: SourceType = SourceType.TEXT
+    source_segments: list[SourceSegment] | None = None
     preferred_category: RoadmapCategory | None = None
     preferred_planning_mode: PlanningMode | None = None
     idempotency_key: str | None = Field(default=None, min_length=8, max_length=128)
+
+
+class ExtractedDocumentResponse(ApiModel):
+    source_type: SourceType
+    original_filename: str | None = None
+    mime_type: str
+    sha256_hash: str
+    page_count: int | None = None
+    used_ocr: bool = False
+    chunk_count: int = Field(ge=0)
+    segment_count: int = Field(ge=0)
+    raw_text: str
+    segments: list[SourceSegment] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+
+class CompletenessReport(ApiModel):
+    total_segments: int = Field(ge=0)
+    covered_segments: int = Field(ge=0)
+    coverage_pct: float = Field(ge=0.0, le=100.0)
+    unmapped_segment_ids: list[str] = Field(default_factory=list)
+    preserved_source_notes: list[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+
+
+class DraftGenerationResponse(ApiModel):
+    """Structured draft returned for user review before final approval."""
+
+    run_id: UUID
+    roadmap_id: UUID | None = None
+    status: Literal["draft"] = "draft"
+    persisted: bool = False
+    provider_used: str
+    model_used: str
+    fallback_used: bool = False
+    prompt_version: str
+    classification_reasons: list[str] = Field(default_factory=list)
+    draft: RoadmapDraftOutput
+    completeness: CompletenessReport
+    warnings: list[str] = Field(default_factory=list)
+
+
+class DraftValidationResponse(ApiModel):
+    roadmap_id: UUID
+    is_valid: bool
+    dag_valid: bool
+    errors: list[str] = Field(default_factory=list)
+    warnings: list[str] = Field(default_factory=list)
+    coverage_pct: float | None = Field(default=None, ge=0.0, le=100.0)
+
+
+class DraftApprovalResponse(ApiModel):
+    roadmap_id: UUID
+    status: Literal["active"] = "active"
+    revision_number: int = Field(ge=1)
+    approved_at: datetime
 
 
 class GenerationRunResponse(ApiModel):

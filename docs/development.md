@@ -56,10 +56,23 @@ npm run build         # Production typecheck + Vite build
 
 ## Database & RLS (`supabase/`)
 
-Initial schema and strict Row-Level Security policies live in [`supabase/migrations/0001_initial_schema.sql`](../supabase/migrations/0001_initial_schema.sql). Apply it to a Supabase project in M3 via the Supabase Dashboard SQL Editor or `npx supabase db push`.
+Initial schema, strict Row-Level Security policies, and AI provider tracking live in `supabase/migrations/`:
+
+1. [`0001_initial_schema.sql`](../supabase/migrations/0001_initial_schema.sql)
+2. [`0002_ai_provider_tracking.sql`](../supabase/migrations/0002_ai_provider_tracking.sql)
+
+Apply them in numeric order to a Supabase project in M3 via the Supabase Dashboard SQL Editor or `npx supabase db push`.
+
+## AI Provider Configuration (`backend/.env`)
+
+- **Primary provider:** `AI_PRIMARY_PROVIDER=gemini`, `GEMINI_API_KEY`, `GEMINI_MODEL=gemini-2.5-flash`
+- **Fallback provider:** `AI_FALLBACK_PROVIDER=groq`, `GROQ_API_KEY`, `GROQ_MODEL=llama-3.3-70b-versatile`
+- **Retry & timeout controls:** `AI_REQUEST_TIMEOUT_SECONDS=45`, `AI_MAX_RETRIES_PER_PROVIDER=2`, `AI_RETRY_BASE_DELAY_SECONDS=0.5`, `AI_RETRY_MAX_DELAY_SECONDS=8.0`
+
+Both providers share the exact same canonical prompt and Pydantic roadmap schema (`RoadmapDraftOutput`) with deterministic DAG validation.
 
 ## Security Checklist
 
 - Never commit `.env` files or API keys.
-- Never put OpenAI keys or Supabase `service_role` keys in `frontend/` (`VITE_*`).
+- Never put Gemini API keys, Groq API keys, or Supabase `service_role` keys in `frontend/` (`VITE_*`).
 - Never use `*` in `CORS_ORIGINS`.

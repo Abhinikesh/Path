@@ -34,7 +34,15 @@ class Settings(BaseSettings):
     supabase_service_role_key: SecretStr | None = None
     supabase_jwt_secret: SecretStr | None = None
     supabase_jwks_url: str | None = None
+    supabase_jwt_issuer: str | None = None
     supabase_jwt_audience: str = "authenticated"
+
+    # PostgreSQL direct/pooled connection (SQLAlchemy 2.x asyncpg; backend only)
+    database_url: SecretStr | None = None
+    db_pool_size: int = Field(default=5, ge=1, le=50)
+    db_max_overflow: int = Field(default=10, ge=0, le=50)
+    db_pool_recycle_seconds: int = Field(default=1800, ge=60, le=7200)
+    db_connect_timeout_seconds: float = Field(default=10.0, ge=1.0, le=60.0)
 
     # Multi-provider AI configuration (Gemini primary, Groq fallback; backend only)
     ai_primary_provider: str = Field(default="gemini", min_length=1)
@@ -89,8 +97,20 @@ class Settings(BaseSettings):
         return bool(self.supabase_jwt_secret or self.supabase_jwks_url)
 
     @property
+    def resolved_jwt_issuer(self) -> str | None:
+        if self.supabase_jwt_issuer and self.supabase_jwt_issuer.strip():
+            return self.supabase_jwt_issuer.strip().rstrip("/")
+        if self.supabase_url and self.supabase_url.strip():
+            return f"{self.supabase_url.strip().rstrip('/')}/auth/v1"
+        return None
+
+    @property
+    def sql_database_configured(self) -> bool:
+        return bool(self.database_url and self.database_url.get_secret_value().strip())
+
+    @property
     def database_configured(self) -> bool:
-        return bool(
+        return self.sql_database_configured or bool(
             self.supabase_url and (self.supabase_anon_key or self.supabase_service_role_key)
         )
 

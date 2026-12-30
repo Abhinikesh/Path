@@ -55,7 +55,9 @@ def build_roadmap_user_prompt(
     """Wrap raw user content inside explicit untrusted-data delimiters."""
     hints: list[str] = []
     if preferred_category is not None:
-        hints.append(f"Preferred category hint (override only if contradictory): {preferred_category.value}")
+        hints.append(
+            f"Preferred category hint (override only if contradictory): {preferred_category.value}"
+        )
     if preferred_planning_mode is not None:
         hints.append(
             "Preferred planning_mode hint (override only if contradictory): "

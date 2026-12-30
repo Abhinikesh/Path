@@ -28,6 +28,7 @@ async def health_check(
         capabilities={
             "auth_configured": settings.auth_configured,
             "database_configured": settings.database_configured,
+            "sql_database_configured": settings.sql_database_configured,
             "ai_configured": settings.ai_configured,
             "ai_primary_configured": settings.is_provider_configured(settings.ai_primary_provider),
             "ai_fallback_configured": (

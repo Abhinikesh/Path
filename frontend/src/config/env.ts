@@ -1,6 +1,6 @@
 /**
  * Public, non-secret frontend runtime configuration.
- * Never add OpenAI keys or Supabase service-role keys to VITE_* variables.
+ * Never add Gemini API keys, Groq API keys, or Supabase service-role keys to VITE_* variables.
  */
 export const env = {
   apiBaseUrl: (import.meta.env.VITE_API_BASE_URL?.trim() || 'http://localhost:8000/api/v1').replace(

@@ -278,4 +278,10 @@
   --scrollbar-thumb: #8f8b9c;
   --scrollbar-thumb-hover: #716d7e;
   --scrollbar-track: #f8f8fb;
+
+  /* Official third-party identity mark colors (used strictly by GoogleSignInButton) */
+  --oauth-google-blue: #4285f4;
+  --oauth-google-green: #34a853;
+  --oauth-google-yellow: #fbbc05;
+  --oauth-google-red: #ea4335;
 }

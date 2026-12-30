@@ -250,4 +250,35 @@
   .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
+
+  /* Restrained entrance motion (auto-disabled under prefers-reduced-motion) */
+  .animate-fade-up {
+    animation: ds-fade-up 340ms var(--ease-out) both;
+  }
+
+  .animate-fade-up-delay-1 {
+    animation: ds-fade-up 340ms var(--ease-out) 60ms both;
+  }
+
+  .animate-fade-up-delay-2 {
+    animation: ds-fade-up 340ms var(--ease-out) 120ms both;
+  }
+
+  .animate-auth-swap {
+    animation: ds-auth-swap 180ms var(--ease-out) both;
+  }
+}
+
+@keyframes ds-fade-up {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+@keyframes ds-auth-swap {
+  from {
+    opacity: 0;
+    translate: 0 4px;
+  }
 }
