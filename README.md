@@ -122,3 +122,4 @@ Environment variables (never commit real secrets):
 
 **Stage 1 Complete — Architecture & Planning.**  
 Application scaffolding and landing page implementation will begin once the architecture plan is reviewed and approved.
+# Path
