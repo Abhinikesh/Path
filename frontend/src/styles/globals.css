@@ -1,0 +1,250 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+/* ==========================================================================
+   TAILWIND V4 THEME MAPPING
+   Exposes semantic design tokens as Tailwind utility classes (bg-canvas,
+   text-primary, border-control, rounded-lg, shadow-sm, etc.).
+   ========================================================================== */
+@theme inline {
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+
+  --color-canvas: var(--bg-canvas);
+  --color-subtle: var(--bg-subtle);
+  --color-surface: var(--bg-surface);
+  --color-elevated: var(--bg-elevated);
+  --color-muted: var(--bg-muted);
+  --color-hover: var(--bg-hover);
+  --color-active: var(--bg-active);
+  --color-selected: var(--bg-selected);
+  --color-brand-panel: var(--bg-brand-panel);
+  --color-brand-panel-deep: var(--bg-brand-panel-deep);
+
+  --color-fg: var(--text-primary);
+  --color-fg-secondary: var(--text-secondary);
+  --color-fg-muted: var(--text-muted);
+  --color-fg-disabled: var(--text-disabled);
+  --color-fg-inverse: var(--text-inverse);
+  --color-fg-on-brand: var(--text-on-brand);
+  --color-fg-on-brand-muted: var(--text-on-brand-muted);
+  --color-fg-brand: var(--text-brand);
+  --color-fg-brand-strong: var(--text-brand-strong);
+
+  --color-border-subtle: var(--border-subtle);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --color-border-control: var(--border-control);
+  --color-border-control-hover: var(--border-control-hover);
+  --color-border-brand: var(--border-brand);
+  --color-border-focus: var(--border-focus);
+
+  --color-accent: var(--accent-primary);
+  --color-accent-hover: var(--accent-primary-hover);
+  --color-accent-active: var(--accent-primary-active);
+  --color-accent-violet: var(--accent-violet);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-hover: var(--accent-soft-hover);
+  --color-accent-deep: var(--accent-deep);
+
+  --color-success: var(--status-success);
+  --color-success-solid: var(--status-success-solid);
+  --color-success-solid-hover: var(--status-success-solid-hover);
+  --color-success-text: var(--status-success-text);
+  --color-success-bg: var(--status-success-bg);
+  --color-success-border: var(--status-success-border);
+
+  --color-warning: var(--status-warning);
+  --color-warning-icon: var(--status-warning-icon);
+  --color-warning-text: var(--status-warning-text);
+  --color-warning-bg: var(--status-warning-bg);
+  --color-warning-border: var(--status-warning-border);
+
+  --color-error: var(--status-error);
+  --color-error-solid: var(--status-error-solid);
+  --color-error-solid-hover: var(--status-error-solid-hover);
+  --color-error-text: var(--status-error-text);
+  --color-error-bg: var(--status-error-bg);
+  --color-error-border: var(--status-error-border);
+
+  --color-info: var(--status-info);
+  --color-info-text: var(--status-info-text);
+  --color-info-bg: var(--status-info-bg);
+  --color-info-border: var(--status-info-border);
+
+  --radius-xs: var(--radius-xs);
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --shadow-xs: var(--shadow-xs);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-focus: var(--shadow-focus);
+}
+
+/* ==========================================================================
+   BASE LAYER — No universal (*) resets; explicit element defaults only.
+   ========================================================================== */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    accent-color: var(--accent-primary);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    min-block-size: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-leading);
+    letter-spacing: var(--text-body-tracking);
+  }
+
+  ::selection {
+    background-color: var(--accent-soft-hover);
+    color: var(--accent-deep);
+  }
+
+  /* Accessible keyboard-only focus ring (>= 3:1 contrast against white & subtle surfaces) */
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline: 2px solid var(--border-focus);
+    outline-offset: 2px;
+  }
+
+  /* Only highlight invalid inputs after user interaction (never on empty page load) */
+  :where(input:not([type='range']):not([type='checkbox']):not([type='radio']), textarea):user-invalid {
+    border-color: var(--status-error);
+  }
+
+  /* Prevent accidental horizontal textarea breakouts while preserving vertical resize */
+  textarea {
+    resize: vertical;
+  }
+
+  /* Respect user reduced-motion preferences */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    :where(*, *::before, *::after) {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* High Contrast / Windows Forced Colors Mode fallbacks */
+  @media (forced-colors: active) {
+    :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+      outline: 2px solid Highlight;
+      outline-offset: 2px;
+    }
+
+    :where(.ds-surface, .ds-card, .ds-node) {
+      border: 1px solid CanvasText;
+    }
+  }
+}
+
+/* ==========================================================================
+   TYPOGRAPHY UTILITIES — Consistent semantic text roles
+   ========================================================================== */
+@layer components {
+  .type-display {
+    font-size: var(--text-display-size);
+    line-height: var(--text-display-leading);
+    letter-spacing: var(--text-display-tracking);
+    font-weight: 700;
+  }
+
+  .type-h1 {
+    font-size: var(--text-h1-size);
+    line-height: var(--text-h1-leading);
+    letter-spacing: var(--text-h1-tracking);
+    font-weight: 600;
+  }
+
+  .type-h2 {
+    font-size: var(--text-h2-size);
+    line-height: var(--text-h2-leading);
+    letter-spacing: var(--text-h2-tracking);
+    font-weight: 600;
+  }
+
+  .type-h3 {
+    font-size: var(--text-h3-size);
+    line-height: var(--text-h3-leading);
+    letter-spacing: var(--text-h3-tracking);
+    font-weight: 600;
+  }
+
+  .type-body {
+    font-size: var(--text-body-size);
+    line-height: var(--text-body-leading);
+    letter-spacing: var(--text-body-tracking);
+    font-weight: 400;
+  }
+
+  .type-secondary {
+    font-size: var(--text-secondary-size);
+    line-height: var(--text-secondary-leading);
+    color: var(--text-secondary);
+  }
+
+  .type-label {
+    font-size: var(--text-label-size);
+    line-height: var(--text-label-leading);
+    font-weight: 500;
+  }
+
+  .type-caption {
+    font-size: var(--text-caption-size);
+    line-height: var(--text-caption-leading);
+    color: var(--text-muted);
+  }
+
+  .type-meta {
+    font-size: var(--text-meta-size);
+    line-height: var(--text-meta-leading);
+    letter-spacing: var(--text-meta-tracking);
+    font-weight: 500;
+    color: var(--text-muted);
+  }
+
+  /* Subtle dot-grid surface reserved for the future interactive Mind Map canvas */
+  .canvas-dot-grid {
+    background-color: var(--bg-subtle);
+    background-image: radial-gradient(var(--canvas-dot) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  /* Subtle deep-purple ambient surface reserved for the future landing brand panel */
+  .surface-brand-panel {
+    background-color: var(--bg-brand-panel);
+    background-image:
+      radial-gradient(ellipse 80% 55% at 15% 10%, rgb(139 77 232 / 0.28), transparent 65%),
+      radial-gradient(ellipse 65% 50% at 88% 92%, rgb(113 56 216 / 0.22), transparent 60%);
+    color: var(--text-on-brand);
+  }
+
+  /* Clean press feedback for tactile buttons */
+  .press-scale:active:not(:disabled) {
+    scale: 0.98;
+  }
+
+  /* Brand-safe horizontal keyboard focusable scroll track */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}

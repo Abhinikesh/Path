@@ -1,0 +1,3 @@
+-- Local development seed intentionally left minimal.
+-- Production never relies on seeded or hardcoded demo roadmaps.
+-- Add temporary local fixtures here only after auth users exist in local Supabase.

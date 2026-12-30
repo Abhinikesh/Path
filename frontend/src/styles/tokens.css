@@ -1,0 +1,281 @@
+/* ==========================================================================
+   DESIGN TOKENS — Three-tier architecture
+   Tier 1: Primitive palette scale (internal reference only)
+   Tier 2: Semantic tokens (surfaces, text, borders, brand, status, categories)
+   Tier 3: Layout, typography, radius, elevation, z-index & motion tokens
+
+   Brand identity is strictly decoupled from token names so renaming the
+   product never requires changing styles or components.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ------------------------------------------------------------------------
+     TIER 1: Primitive Color Scales
+     ------------------------------------------------------------------------ */
+  --palette-purple-50: #f8f5ff;
+  --palette-purple-100: #f3edff;
+  --palette-purple-200: #e8dfff;
+  --palette-purple-300: #d2c2f7;
+  --palette-purple-400: #a986f0;
+  --palette-purple-500: #8b4de8;
+  --palette-purple-600: #7138d8;
+  --palette-purple-700: #5f2ac0;
+  --palette-purple-800: #4c1d9e;
+  --palette-purple-900: #35105f;
+  --palette-purple-950: #230940;
+
+  --palette-neutral-0: #ffffff;
+  --palette-neutral-25: #fcfcfd;
+  --palette-neutral-50: #f8f8fb;
+  --palette-neutral-100: #f2f1f6;
+  --palette-neutral-150: #eceaf2;
+  --palette-neutral-200: #e9e7ef;
+  --palette-neutral-300: #d5d2df;
+  --palette-neutral-400: #a9a5b6;
+  --palette-neutral-500: #8e8a9b;
+  --palette-neutral-600: #747080;
+  --palette-neutral-700: #635f6e;
+  --palette-neutral-800: #3b3749;
+  --palette-neutral-900: #17151d;
+
+  /* ------------------------------------------------------------------------
+     TIER 2: Semantic Surfaces
+     ------------------------------------------------------------------------ */
+  --bg-canvas: var(--palette-neutral-0);
+  --bg-subtle: var(--palette-neutral-50);
+  --bg-surface: var(--palette-neutral-0);
+  --bg-elevated: var(--palette-neutral-0);
+  --bg-muted: var(--palette-neutral-100);
+  --bg-hover: var(--palette-neutral-100);
+  --bg-active: var(--palette-purple-100);
+  --bg-selected: var(--palette-purple-50);
+  --bg-overlay: rgb(23 21 29 / 0.42);
+  --bg-brand-panel: var(--palette-purple-900);
+  --bg-brand-panel-deep: var(--palette-purple-950);
+
+  /* ------------------------------------------------------------------------
+     TIER 2: Semantic Text (WCAG 2.1 AA verified)
+     ------------------------------------------------------------------------ */
+  --text-primary: var(--palette-neutral-900);       /* 18.08:1 on #FFFFFF */
+  --text-secondary: var(--palette-neutral-700);     /* 6.19:1 on #FFFFFF, 5.84:1 on #F8F8FB */
+  --text-muted: var(--palette-neutral-600);         /* 4.80:1 on #FFFFFF, 4.53:1 on #F8F8FB */
+  --text-disabled: var(--palette-neutral-400);      /* Exempt per WCAG 1.4.3 inactive UI */
+  --text-inverse: var(--palette-neutral-0);
+  --text-on-brand: var(--palette-neutral-0);        /* 15.10:1 on #35105F, 6.44:1 on #7138D8 */
+  --text-on-brand-muted: var(--palette-purple-200); /* 11.81:1 on #35105F */
+  --text-brand: var(--palette-purple-600);          /* 6.44:1 on #FFFFFF, 5.64:1 on #F3EDFF */
+  --text-brand-strong: var(--palette-purple-700);   /* 8.14:1 on #FFFFFF, 7.12:1 on #F3EDFF */
+
+  /* ------------------------------------------------------------------------
+     TIER 2: Semantic Borders
+     - border-subtle/default: structural layout dividers
+     - border-control: interactive field boundaries (>= 3:1 WCAG 1.4.11)
+     ------------------------------------------------------------------------ */
+  --border-subtle: var(--palette-neutral-150);
+  --border-default: var(--palette-neutral-200);
+  --border-strong: var(--palette-neutral-300);
+  --border-control: var(--palette-neutral-500);     /* 3.36:1 on #FFFFFF */
+  --border-control-hover: var(--palette-neutral-600);
+  --border-brand: var(--palette-purple-300);
+  --border-focus: var(--palette-purple-600);        /* 6.44:1 on #FFFFFF */
+  --focus-ring-soft: rgb(113 56 216 / 0.18);
+
+  /* ------------------------------------------------------------------------
+     TIER 2: Brand & Interactive Accents
+     ------------------------------------------------------------------------ */
+  --accent-primary: var(--palette-purple-600);        /* #7138D8 */
+  --accent-primary-hover: var(--palette-purple-700);  /* #5F2AC0 */
+  --accent-primary-active: var(--palette-purple-800); /* #4C1D9E */
+  --accent-violet: var(--palette-purple-500);         /* #8B4DE8 */
+  --accent-soft: var(--palette-purple-100);           /* #F3EDFF */
+  --accent-soft-hover: var(--palette-purple-200);     /* #E8DFFF */
+  --accent-deep: var(--palette-purple-900);           /* #35105F */
+
+  /* ------------------------------------------------------------------------
+     TIER 2: Semantic Feedback & Status
+     Icon/indicator fills pass >= 3:1; text tokens pass >= 4.5:1 on white/tint.
+     ------------------------------------------------------------------------ */
+  --status-success: #21966b;
+  --status-success-solid: #197b58;
+  --status-success-solid-hover: #146949;
+  --status-success-text: #146949;
+  --status-success-bg: #ecfdf5;
+  --status-success-border: #a7e3c9;
+
+  --status-warning: #d99a36;          /* Accent dot/fill paired with dark label */
+  --status-warning-icon: #b87814;     /* 3.66:1 on #FFFFFF */
+  --status-warning-text: #85540b;     /* 6.08:1 on #FFF8EB */
+  --status-warning-bg: #fff8eb;
+  --status-warning-border: #f3d295;
+
+  --status-error: #d94b55;            /* Icon/border >= 3:1 (4.13:1 on #FFFFFF) */
+  --status-error-solid: #c43844;      /* 5.25:1 with white text */
+  --status-error-solid-hover: #a92d38;
+  --status-error-text: #a62631;       /* 6.48:1 on #FEF1F2 */
+  --status-error-bg: #fef1f2;
+  --status-error-border: #f4bcc1;
+
+  --status-info: #3a6fc4;
+  --status-info-text: #1e4f9c;        /* 7.16:1 on #EEF4FD */
+  --status-info-bg: #eef4fd;
+  --status-info-border: #bfd4f6;
+
+  /* ------------------------------------------------------------------------
+     TIER 2: Roadmap Category Tints (Restrained, AA/AAA verified)
+     ------------------------------------------------------------------------ */
+  --cat-learning-bg: #f3edff;
+  --cat-learning-fg: #5a2cb8;
+  --cat-learning-border: #ddd0fb;
+
+  --cat-routine-bg: #ecfafa;
+  --cat-routine-fg: #0f6a6e;
+  --cat-routine-border: #bfe5e6;
+
+  --cat-academic-bg: #eef4fd;
+  --cat-academic-fg: #1e4f9c;
+  --cat-academic-border: #c6daf7;
+
+  --cat-project-bg: #f2f1f6;
+  --cat-project-fg: #3b3749;
+  --cat-project-border: #d8d5e2;
+
+  --cat-business-bg: #fff8eb;
+  --cat-business-fg: #85540b;
+  --cat-business-border: #f0d7a2;
+
+  --cat-fitness-bg: #ecfdf5;
+  --cat-fitness-fg: #146949;
+  --cat-fitness-border: #b3e5cf;
+
+  --cat-travel-bg: #fdf2f5;
+  --cat-travel-fg: #9f3c5a;
+  --cat-travel-border: #f2cbd7;
+
+  --cat-general-bg: #f5f4f8;
+  --cat-general-fg: #524e5e;
+  --cat-general-border: #dfdce8;
+
+  /* ------------------------------------------------------------------------
+     TIER 2: Roadmap Canvas & Connectors
+     ------------------------------------------------------------------------ */
+  --canvas-dot: #dcd9e5;
+  --edge-default: #b8b3c7;
+  --edge-prerequisite: var(--palette-purple-600);
+  --edge-completed: #21966b;
+  --node-shadow: 0 1px 2px rgb(23 21 29 / 0.05), 0 0 0 1px var(--border-default);
+  --node-shadow-hover: 0 4px 12px rgb(23 21 29 / 0.07), 0 0 0 1px var(--border-strong);
+  --node-shadow-selected: 0 6px 18px rgb(113 56 216 / 0.12), 0 0 0 2px var(--accent-primary);
+
+  /* ------------------------------------------------------------------------
+     TIER 3: Typography
+     ------------------------------------------------------------------------ */
+  --font-sans: 'Inter Variable', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo,
+    monospace;
+
+  --text-display-size: clamp(2rem, 1.5rem + 1.5vw, 2.75rem); /* 32px -> 44px */
+  --text-display-leading: 1.1;
+  --text-display-tracking: -0.03em;
+
+  --text-h1-size: 1.5rem;        /* 24px */
+  --text-h1-leading: 1.25;
+  --text-h1-tracking: -0.025em;
+
+  --text-h2-size: 1.125rem;      /* 18px */
+  --text-h2-leading: 1.35;
+  --text-h2-tracking: -0.015em;
+
+  --text-h3-size: 0.9375rem;     /* 15px */
+  --text-h3-leading: 1.4;
+  --text-h3-tracking: -0.01em;
+
+  --text-body-size: 0.875rem;    /* 14px */
+  --text-body-leading: 1.55;
+  --text-body-tracking: -0.005em;
+
+  --text-secondary-size: 0.8125rem; /* 13px */
+  --text-secondary-leading: 1.5;
+
+  --text-label-size: 0.8125rem;  /* 13px */
+  --text-label-leading: 1.35;
+
+  --text-caption-size: 0.75rem;  /* 12px */
+  --text-caption-leading: 1.4;
+
+  --text-meta-size: 0.6875rem;   /* 11px */
+  --text-meta-leading: 1.35;
+  --text-meta-tracking: 0.02em;
+
+  /* ------------------------------------------------------------------------
+     TIER 3: Spacing (4px base grid) & Layout Geometry
+     ------------------------------------------------------------------------ */
+  --space-0: 0;
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+
+  --layout-sidebar-w: 16rem;        /* 256px */
+  --layout-sidebar-collapsed-w: 4rem; /* 64px */
+  --layout-details-w: 22.5rem;      /* 360px */
+  --layout-topbar-h: 3.5rem;        /* 56px */
+  --layout-content-max: 75rem;      /* 1200px */
+  --layout-page-pad: 1.5rem;        /* 24px */
+  --layout-card-pad: 1.25rem;       /* 20px */
+
+  /* ------------------------------------------------------------------------
+     TIER 3: Border Radius
+     ------------------------------------------------------------------------ */
+  --radius-xs: 0.25rem;   /* 4px  — tiny indicators, checkboxes */
+  --radius-sm: 0.375rem;  /* 6px  — tags, kbd, compact controls */
+  --radius-md: 0.5rem;    /* 8px  — buttons, inputs, nav items */
+  --radius-lg: 0.75rem;   /* 12px — cards, roadmap nodes, dropdowns */
+  --radius-xl: 1rem;      /* 16px — dialogs, auth card, showcase frames */
+  --radius-full: 9999px;
+
+  /* ------------------------------------------------------------------------
+     TIER 3: Elevation (subtle, neutral-tinted)
+     ------------------------------------------------------------------------ */
+  --shadow-none: none;
+  --shadow-xs: 0 1px 2px rgb(23 21 29 / 0.04);
+  --shadow-sm: 0 1px 3px rgb(23 21 29 / 0.06), 0 1px 2px rgb(23 21 29 / 0.04);
+  --shadow-md: 0 4px 12px rgb(23 21 29 / 0.07), 0 1px 3px rgb(23 21 29 / 0.04);
+  --shadow-lg: 0 12px 28px rgb(23 21 29 / 0.1), 0 4px 10px rgb(23 21 29 / 0.04);
+  --shadow-focus: 0 0 0 3px var(--focus-ring-soft);
+
+  /* ------------------------------------------------------------------------
+     TIER 3: Z-Index Layers
+     ------------------------------------------------------------------------ */
+  --z-base: 0;
+  --z-sticky: 20;
+  --z-header: 30;
+  --z-sidebar: 40;
+  --z-popover: 50;
+  --z-dialog: 60;
+  --z-tooltip: 70;
+  --z-toast: 80;
+
+  /* ------------------------------------------------------------------------
+     TIER 3: Motion & Transitions
+     ------------------------------------------------------------------------ */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 120ms;
+  --duration-normal: 160ms;
+  --duration-slow: 240ms;
+
+  /* Scrollbar theming (thumb contrast >= 3:1 against #F8F8FB) */
+  --scrollbar-thumb: #8f8b9c;
+  --scrollbar-thumb-hover: #716d7e;
+  --scrollbar-track: #f8f8fb;
+}
