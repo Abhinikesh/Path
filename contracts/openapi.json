@@ -1,0 +1,301 @@
+{
+  "components": {
+    "schemas": {
+      "CapabilitiesResponse": {
+        "additionalProperties": false,
+        "description": "Advertises supported roadmap categories and planning modes to web/Android clients.",
+        "properties": {
+          "categories": {
+            "items": {
+              "$ref": "#/components/schemas/RoadmapCategory"
+            },
+            "title": "Categories",
+            "type": "array"
+          },
+          "edge_types": {
+            "items": {
+              "$ref": "#/components/schemas/EdgeType"
+            },
+            "title": "Edge Types",
+            "type": "array"
+          },
+          "node_statuses": {
+            "items": {
+              "$ref": "#/components/schemas/NodeStatus"
+            },
+            "title": "Node Statuses",
+            "type": "array"
+          },
+          "planning_modes": {
+            "items": {
+              "$ref": "#/components/schemas/PlanningMode"
+            },
+            "title": "Planning Modes",
+            "type": "array"
+          },
+          "schema_version": {
+            "default": 1,
+            "title": "Schema Version",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "categories",
+          "planning_modes",
+          "node_statuses",
+          "edge_types"
+        ],
+        "title": "CapabilitiesResponse",
+        "type": "object"
+      },
+      "EdgeType": {
+        "enum": [
+          "prerequisite",
+          "sequence",
+          "blocks",
+          "related"
+        ],
+        "title": "EdgeType",
+        "type": "string"
+      },
+      "HealthResponse": {
+        "additionalProperties": false,
+        "properties": {
+          "api_version": {
+            "default": "v1",
+            "title": "Api Version",
+            "type": "string"
+          },
+          "capabilities": {
+            "additionalProperties": {
+              "type": "boolean"
+            },
+            "title": "Capabilities",
+            "type": "object"
+          },
+          "environment": {
+            "title": "Environment",
+            "type": "string"
+          },
+          "service": {
+            "title": "Service",
+            "type": "string"
+          },
+          "status": {
+            "examples": [
+              "ok"
+            ],
+            "title": "Status",
+            "type": "string"
+          },
+          "version": {
+            "title": "Version",
+            "type": "string"
+          }
+        },
+        "required": [
+          "status",
+          "service",
+          "version",
+          "environment",
+          "capabilities"
+        ],
+        "title": "HealthResponse",
+        "type": "object"
+      },
+      "NodeStatus": {
+        "enum": [
+          "todo",
+          "in_progress",
+          "completed",
+          "skipped"
+        ],
+        "title": "NodeStatus",
+        "type": "string"
+      },
+      "PlanningMode": {
+        "enum": [
+          "chronological",
+          "dependency_dag",
+          "milestone_phased",
+          "recurring_cadence",
+          "hybrid"
+        ],
+        "title": "PlanningMode",
+        "type": "string"
+      },
+      "ProblemDetails": {
+        "description": "RFC 7807-compatible error response shared by web and future Android clients.",
+        "properties": {
+          "code": {
+            "title": "Code",
+            "type": "string"
+          },
+          "detail": {
+            "title": "Detail",
+            "type": "string"
+          },
+          "errors": {
+            "items": {
+              "additionalProperties": {
+                "type": "string"
+              },
+              "type": "object"
+            },
+            "title": "Errors",
+            "type": "array"
+          },
+          "instance": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Instance"
+          },
+          "request_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Request Id"
+          },
+          "status": {
+            "title": "Status",
+            "type": "integer"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "type": {
+            "default": "about:blank",
+            "title": "Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "title",
+          "status",
+          "detail",
+          "code"
+        ],
+        "title": "ProblemDetails",
+        "type": "object"
+      },
+      "RoadmapCategory": {
+        "enum": [
+          "daily_routine",
+          "learning",
+          "academic",
+          "software_project",
+          "business_plan",
+          "fitness_wellness",
+          "travel",
+          "general"
+        ],
+        "title": "RoadmapCategory",
+        "type": "string"
+      }
+    }
+  },
+  "info": {
+    "description": "Universal AI-powered roadmap generation and execution API. Designed for decoupled web and native Kotlin/Jetpack Compose Android clients.",
+    "title": "PathPilot API",
+    "version": "0.1.0"
+  },
+  "openapi": "3.1.0",
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "description": "Return service liveness and non-secret feature configuration readiness.",
+        "operationId": "health_check_api_v1_health_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Authentication required or invalid"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Validation error"
+          }
+        },
+        "summary": "Service health and capability status",
+        "tags": [
+          "health"
+        ]
+      }
+    },
+    "/api/v1/meta/capabilities": {
+      "get": {
+        "description": "Allow web and native Android clients to inspect supported domain enums.",
+        "operationId": "get_capabilities_api_v1_meta_capabilities_get",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilitiesResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Authentication required or invalid"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            },
+            "description": "Validation error"
+          }
+        },
+        "summary": "Supported roadmap categories, planning modes, and schema version",
+        "tags": [
+          "meta"
+        ]
+      }
+    }
+  }
+}

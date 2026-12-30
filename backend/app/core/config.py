@@ -36,15 +36,41 @@ class Settings(BaseSettings):
     supabase_jwks_url: str | None = None
     supabase_jwt_audience: str = "authenticated"
 
-    # OpenAI (configured in M4; backend only)
-    openai_api_key: SecretStr | None = None
-    openai_model_primary: str = "gpt-4o"
-    openai_model_fast: str = "gpt-4o-mini"
+    # Multi-provider AI configuration (Gemini primary, Groq fallback; backend only)
+    ai_primary_provider: str = Field(default="gemini", min_length=1)
+    ai_fallback_provider: str | None = "groq"
+
+    gemini_api_key: SecretStr | None = None
+    gemini_model: str = "gemini-2.5-flash"
+
+    groq_api_key: SecretStr | None = None
+    groq_model: str = "llama-3.3-70b-versatile"
+
+    ai_request_timeout_seconds: float = Field(default=45.0, ge=1.0, le=300.0)
+    ai_max_retries_per_provider: int = Field(default=2, ge=0, le=3)
+    ai_retry_base_delay_seconds: float = Field(default=0.5, ge=0.0, le=10.0)
+    ai_retry_max_delay_seconds: float = Field(default=8.0, ge=0.1, le=60.0)
 
     # Upload & OCR safety guardrails
     max_upload_size_mb: int = Field(default=20, ge=1, le=100)
     max_pdf_pages: int = Field(default=100, ge=1, le=500)
     ocr_timeout_seconds: int = Field(default=60, ge=5, le=300)
+
+    @field_validator("ai_primary_provider")
+    @classmethod
+    def normalize_primary_provider(cls, value: str) -> str:
+        normalized = value.strip().lower()
+        if not normalized:
+            raise ValueError("AI_PRIMARY_PROVIDER must not be empty.")
+        return normalized
+
+    @field_validator("ai_fallback_provider")
+    @classmethod
+    def normalize_fallback_provider(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        normalized = value.strip().lower()
+        return normalized or None
 
     @field_validator("cors_origins")
     @classmethod
@@ -64,11 +90,21 @@ class Settings(BaseSettings):
 
     @property
     def database_configured(self) -> bool:
-        return bool(self.supabase_url and (self.supabase_anon_key or self.supabase_service_role_key))
+        return bool(
+            self.supabase_url and (self.supabase_anon_key or self.supabase_service_role_key)
+        )
 
     @property
     def ai_configured(self) -> bool:
-        return bool(self.openai_api_key)
+        return bool(self.gemini_api_key or self.groq_api_key)
+
+    def is_provider_configured(self, provider_name: str) -> bool:
+        name = provider_name.strip().lower()
+        if name == "gemini":
+            return bool(self.gemini_api_key and self.gemini_api_key.get_secret_value().strip())
+        if name == "groq":
+            return bool(self.groq_api_key and self.groq_api_key.get_secret_value().strip())
+        return False
 
 
 @lru_cache(maxsize=1)

@@ -26,7 +26,10 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
 );
 Input.displayName = 'Input';
 
-export interface SearchInputProps extends Omit<React.InputHTMLAttributes<HTMLInputElement>, 'type'> {
+export interface SearchInputProps extends Omit<
+  React.InputHTMLAttributes<HTMLInputElement>,
+  'type'
+> {
   onClear?: () => void;
 }
 
@@ -122,7 +125,10 @@ export function FileDropzone({
         'transition-[border-color,background-color,box-shadow] duration-[var(--duration-fast)] ease-[var(--ease-standard)]',
         'has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-border-focus',
         disabled && 'cursor-not-allowed opacity-60 bg-subtle',
-        !disabled && !active && !error && 'border-border-control bg-subtle hover:border-accent hover:bg-selected',
+        !disabled &&
+          !active &&
+          !error &&
+          'border-border-control bg-subtle hover:border-accent hover:bg-selected',
         active && 'border-accent bg-accent-soft',
         error && 'border-error bg-error-bg',
         className,

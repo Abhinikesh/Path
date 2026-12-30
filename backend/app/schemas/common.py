@@ -1,11 +1,8 @@
 from __future__ import annotations
 
 from enum import StrEnum
-from typing import Generic, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field
-
-T = TypeVar("T")
 
 
 class ApiModel(BaseModel):
@@ -95,7 +92,7 @@ class GenerationRunStatus(StrEnum):
     FAILED = "failed"
 
 
-class CursorPage(ApiModel, Generic[T]):
+class CursorPage[T](ApiModel):
     """Stable cursor-based pagination envelope suitable for web and mobile offline sync."""
 
     items: list[T]

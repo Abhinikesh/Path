@@ -22,7 +22,6 @@ db = [
     "supabase>=2.10.0,<3.0.0",
 ]
 ai = [
-    "openai>=1.55.0,<2.0.0",
     "langgraph>=0.2.50,<1.0.0",
 ]
 ingestion = [
@@ -51,6 +50,9 @@ src = ["app", "tests", "scripts"]
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
 
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
 [tool.ruff.format]
 quote-style = "double"
 indent-style = "space"
@@ -65,5 +67,6 @@ packages = ["app"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 pythonpath = ["."]
 addopts = "-ra -q"

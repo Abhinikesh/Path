@@ -118,8 +118,18 @@ Environment variables (never commit real secrets):
 
 ---
 
+## Documentation Index
+
+- **[DESIGN_SYSTEM.md](DESIGN_SYSTEM.md)** — Color tokens (WCAG 2.1 AA verified), typography, spacing, and reusable UI primitives.
+- **[docs/development.md](docs/development.md)** — Local setup, lint/test/build commands, and security checklist.
+- **[docs/api.md](docs/api.md)** — Versioned `/api/v1` API contract and future Android integration notes.
+- **[docs/architecture/decisions/](docs/architecture/decisions/)** — Architecture Decision Records (ADRs).
+- **[contracts/](contracts/)** — Exported `openapi.json` (OpenAPI 3.1) and `roadmap_schema.v1.json`.
+
+---
+
 ## Project Status
 
-**Stage 1 Complete — Architecture & Planning.**  
-Application scaffolding and landing page implementation will begin once the architecture plan is reviewed and approved.
+**Milestone M1 — Foundation & Contracts (Complete).**  
+Ready for review before proceeding to **M2 — Landing & Authentication UI**.
 # Path

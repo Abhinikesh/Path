@@ -6,7 +6,9 @@ export const Tabs = TabsPrimitive.Root;
 
 export const TabsList = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.List>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.List> & { variant?: 'underline' | 'segmented' }
+  React.ComponentPropsWithoutRef<typeof TabsPrimitive.List> & {
+    variant?: 'underline' | 'segmented';
+  }
 >(({ className, variant = 'underline', ...props }, ref) => (
   <TabsPrimitive.List
     ref={ref}
@@ -23,7 +25,9 @@ TabsList.displayName = TabsPrimitive.List.displayName;
 
 export const TabsTrigger = React.forwardRef<
   React.ComponentRef<typeof TabsPrimitive.Trigger>,
-  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger> & { variant?: 'underline' | 'segmented' }
+  React.ComponentPropsWithoutRef<typeof TabsPrimitive.Trigger> & {
+    variant?: 'underline' | 'segmented';
+  }
 >(({ className, variant = 'underline', ...props }, ref) => (
   <TabsPrimitive.Trigger
     ref={ref}

@@ -46,10 +46,7 @@ const buttonVariants = cva(
           'bg-error-bg text-error-text border-error-border',
           'hover:not-disabled:border-error',
         ],
-        inverse: [
-          'bg-white text-accent-deep shadow-xs',
-          'hover:not-disabled:bg-accent-soft',
-        ],
+        inverse: ['bg-white text-accent-deep shadow-xs', 'hover:not-disabled:bg-accent-soft'],
       },
       size: {
         sm: 'h-8 px-3 text-[13px] [&_svg]:size-3.5',
@@ -71,15 +68,24 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   asChild?: boolean;
   loading?: boolean;
 }
 
 export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    { className, variant, size, fullWidth, asChild = false, loading = false, disabled, children, ...props },
+    {
+      className,
+      variant,
+      size,
+      fullWidth,
+      asChild = false,
+      loading = false,
+      disabled,
+      children,
+      ...props
+    },
     ref,
   ) => {
     const Comp = asChild ? Slot : 'button';

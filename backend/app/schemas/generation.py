@@ -23,6 +23,9 @@ class GenerationRunResponse(ApiModel):
     run_type: Literal["generate", "reassess"]
     status: GenerationRunStatus
     current_stage: str | None = None
+    provider: str | None = None
+    model: str | None = None
+    fallback_used: bool = False
     error_code: str | None = None
     error_message: str | None = None
     created_at: datetime

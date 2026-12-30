@@ -29,5 +29,11 @@ async def health_check(
             "auth_configured": settings.auth_configured,
             "database_configured": settings.database_configured,
             "ai_configured": settings.ai_configured,
+            "ai_primary_configured": settings.is_provider_configured(settings.ai_primary_provider),
+            "ai_fallback_configured": (
+                settings.is_provider_configured(settings.ai_fallback_provider)
+                if settings.ai_fallback_provider
+                else False
+            ),
         },
     )

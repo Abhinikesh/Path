@@ -122,7 +122,10 @@
   }
 
   /* Only highlight invalid inputs after user interaction (never on empty page load) */
-  :where(input:not([type='range']):not([type='checkbox']):not([type='radio']), textarea):user-invalid {
+  :where(
+    input:not([type='range']):not([type='checkbox']):not([type='radio']),
+    textarea
+  ):user-invalid {
     border-color: var(--status-error);
   }
 

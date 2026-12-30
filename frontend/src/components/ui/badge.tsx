@@ -32,8 +32,7 @@ const badgeVariants = cva(
 );
 
 export interface BadgeProps
-  extends React.HTMLAttributes<HTMLSpanElement>,
-    VariantProps<typeof badgeVariants> {}
+  extends React.HTMLAttributes<HTMLSpanElement>, VariantProps<typeof badgeVariants> {}
 
 export function Badge({ className, variant, size, ...props }: BadgeProps) {
   return <span className={cn(badgeVariants({ variant, size }), className)} {...props} />;
@@ -49,10 +48,7 @@ export type RoadmapCategory =
   | 'travel'
   | 'general';
 
-const categoryStyles: Record<
-  RoadmapCategory,
-  { label: string; style: React.CSSProperties }
-> = {
+const categoryStyles: Record<RoadmapCategory, { label: string; style: React.CSSProperties }> = {
   learning: {
     label: 'Learning',
     style: {

@@ -7,7 +7,13 @@ export interface SidebarSectionProps extends React.HTMLAttributes<HTMLDivElement
   action?: React.ReactNode;
 }
 
-export function SidebarSection({ title, action, className, children, ...props }: SidebarSectionProps) {
+export function SidebarSection({
+  title,
+  action,
+  className,
+  children,
+  ...props
+}: SidebarSectionProps) {
   return (
     <div className={cn('flex flex-col gap-1', className)} {...props}>
       {title || action ? (

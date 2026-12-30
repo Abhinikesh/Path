@@ -4,8 +4,10 @@ import { cn } from '@/lib/utils';
 
 export type NodeCompletionStatus = 'todo' | 'in_progress' | 'completed' | 'skipped';
 
-export interface CompletionCircleProps
-  extends Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, 'onChange'> {
+export interface CompletionCircleProps extends Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  'onChange'
+> {
   status: NodeCompletionStatus;
   size?: 'sm' | 'md';
   onToggle?: () => void;
@@ -45,16 +47,20 @@ export const CompletionCircle = React.forwardRef<HTMLButtonElement, CompletionCi
           'transition-[background-color,border-color,color,scale] duration-[var(--duration-fast)]',
           'press-scale disabled:cursor-not-allowed disabled:opacity-50',
           circleSizeMap[size],
-          status === 'completed' && 'border-success bg-success text-white hover:not-disabled:border-success-solid hover:not-disabled:bg-success-solid',
+          status === 'completed' &&
+            'border-success bg-success text-white hover:not-disabled:border-success-solid hover:not-disabled:bg-success-solid',
           status === 'in_progress' && 'border-accent bg-accent-soft text-accent',
           status === 'skipped' && 'border-border-control bg-muted text-fg-secondary',
-          status === 'todo' && 'border-border-control bg-surface text-transparent hover:not-disabled:border-accent',
+          status === 'todo' &&
+            'border-border-control bg-surface text-transparent hover:not-disabled:border-accent',
           className,
         )}
         {...props}
       >
         {status === 'completed' ? <Check className="stroke-[3]" aria-hidden="true" /> : null}
-        {status === 'in_progress' ? <CircleDot className="stroke-[2.5]" aria-hidden="true" /> : null}
+        {status === 'in_progress' ? (
+          <CircleDot className="stroke-[2.5]" aria-hidden="true" />
+        ) : null}
         {status === 'skipped' ? <Minus className="stroke-[2.75]" aria-hidden="true" /> : null}
       </button>
     );
@@ -88,7 +94,11 @@ export function ProgressBar({
     <div className={cn('flex w-full flex-col gap-1.5', className)} {...props}>
       {label || showValue ? (
         <div className="flex items-center justify-between gap-2">
-          {label ? <span className="type-caption font-medium text-fg-secondary">{label}</span> : <span />}
+          {label ? (
+            <span className="type-caption font-medium text-fg-secondary">{label}</span>
+          ) : (
+            <span />
+          )}
           {showValue ? (
             <span className="type-caption tabular-nums font-medium text-fg">{pct}%</span>
           ) : null}
@@ -304,12 +314,7 @@ export function RoadmapNodeCard({
       {...props}
     >
       <div className="flex items-start gap-2.5">
-        <CompletionCircle
-          status={status}
-          size="sm"
-          onToggle={onToggleStatus}
-          className="mt-0.5"
-        />
+        <CompletionCircle status={status} size="sm" onToggle={onToggleStatus} className="mt-0.5" />
         <div className="min-w-0 flex-1">
           <div
             className={cn(
@@ -319,9 +324,7 @@ export function RoadmapNodeCard({
           >
             {title}
           </div>
-          {subtitle ? (
-            <p className="mt-0.5 line-clamp-2 type-caption">{subtitle}</p>
-          ) : null}
+          {subtitle ? <p className="mt-0.5 line-clamp-2 type-caption">{subtitle}</p> : null}
         </div>
       </div>
       {footer ? (

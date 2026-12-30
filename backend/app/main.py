@@ -56,6 +56,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         return response
 
     register_exception_handlers(app)
+    if settings is not None:
+        app.dependency_overrides[get_settings] = lambda: resolved
     app.include_router(api_v1_router, prefix=resolved.api_v1_prefix)
     return app
 
